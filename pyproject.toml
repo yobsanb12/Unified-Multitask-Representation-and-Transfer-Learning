@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unified-multitask-learning"
+version = "0.2.0"
+description = "TensorFlow implementation of the unified multitask vision-language model of Bayisa et al. (2024)."
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+license = {text = "MIT"}
+authors = [
+  {name = "Leta Yobsan Bayisa"}
+]
+dependencies = [
+  # Keras 3 only. Keras 2 (TensorFlow < 2.16) is not supported.
+  "tensorflow>=2.16,<3.0",
+  "numpy>=1.23",
+  "scipy>=1.9",
+  "Pillow>=9.5",
+  "PyYAML>=6.0",
+  "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+  "ruff>=0.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

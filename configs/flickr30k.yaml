@@ -1,0 +1,33 @@
+model:
+  backbone: densenet201
+  backbone_weights: imagenet
+  freeze_backbone: true
+  embed_dim: 712
+  encoder_layers: 8
+  decoder_layers: 8
+  self_attention_heads: 4
+  cross_attention_heads: 1
+  ff_dim: 256
+  head_hidden_dim: 512
+  dropout: 0.2
+  use_batch_norm: true
+  positional_encoding: sinusoidal
+  max_position_embeddings: 1024
+  vocab_size: 10000
+  sequence_length: 100
+  detection_queries: 1
+  detection_classes: 101
+  classification_heads: {cifar10: 10, cifar100: 100}
+training:
+  learning_rate: 0.00003
+  weight_decay: 0.0001
+  batch_size: 16
+  epochs: 50
+  seed: 42
+  validation_fraction: 0.1
+  early_stopping_patience: 8
+  clipnorm: null
+augmentation:
+  rotation_degrees: 180.0
+  horizontal_flip: true
+  vertical_flip: true

@@ -1,0 +1,6 @@
+tensorflow>=2.16,<3.0
+numpy>=1.23
+scipy>=1.9
+Pillow>=9.5
+PyYAML>=6.0
+matplotlib>=3.7

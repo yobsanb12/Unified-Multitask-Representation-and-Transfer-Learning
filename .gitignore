@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Data and experiment outputs (root only: src/unified_mtl/data/ is source)
+/data/
+/datasets/
+/runs/
+/checkpoints/
+*.weights.h5
+*.keras
+*.ckpt
+*.tfrecord
+
+# Logs / caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
